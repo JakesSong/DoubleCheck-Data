@@ -30,75 +30,129 @@
 
   <!-- 한국어 -->
   <div id="ko">
-    <p class="updated">최종 업데이트: 2026년 3월 2일</p>
+    <p class="updated">최종 업데이트: 2026년 12월 11일</p>
 
     <h2>1. 개요</h2>
-    <p>DoubleCheck(이하 "앱")은 대학교 시간표 및 과제 관리를 위한 앱입니다. 본 개인정보처리방침은 앱이 수집하는 정보와 그 사용 방법을 설명합니다.</p>
+    <p>DoubleCheck(이하 "앱")은 대학교 시간표·과제·학점 관리를 위한 앱입니다. 본 개인정보처리방침은 앱이 어떤 정보를 어디에 저장하고, 어떤 기능을 쓸 때 어떤 정보가 기기 밖으로 나가는지 설명합니다. 앱에는 회원 가입이나 DoubleCheck 계정이 없습니다.</p>
 
-    <h2>2. 수집하는 정보</h2>
-    <h3>앱이 직접 수집하는 정보</h3>
-    <p>앱은 서버에 개인정보를 수집하거나 전송하지 않습니다. 시간표, 과제, 학점 등 모든 데이터는 사용자의 기기 내부에만 저장됩니다.</p>
-    <h3>광고 서비스(Google AdMob)를 통해 수집되는 정보</h3>
-    <p>사용자가 앱 추적 투명성(ATT) 권한에 동의한 경우, Google AdMob이 광고 개인화를 위해 광고 식별자(IDFA)를 수집할 수 있습니다. ATT 동의를 거부한 경우에도 비개인화 광고가 표시됩니다.</p>
-    <p>Google 개인정보처리방침: <a href="https://policies.google.com/privacy" target="_blank">https://policies.google.com/privacy</a></p>
+    <h2>2. 기기에 저장하는 정보</h2>
+    <p>시간표, 과제, 학점, 설정, 수업 녹음 파일은 기본적으로 사용자의 기기에만 저장됩니다. 아이캠퍼스 계정 정보와 구글 드라이브 로그인 정보는 기기의 키체인(암호화된 저장소)에 저장됩니다.</p>
+    <p><strong>iCloud 동기화</strong>: 기기에서 iCloud를 사용 중이면 시간표·과제·학점 등이 사용자 본인의 iCloud 계정(Apple CloudKit)에 저장되어 같은 Apple 계정의 기기끼리 동기화됩니다. 개발자는 이 데이터를 볼 수 없습니다. 수업 녹음 파일은 iCloud로 동기화하지 않습니다.</p>
 
-    <h2>3. 권한 사용 목적</h2>
+    <h2>3. 기능을 사용할 때 기기 밖으로 보내는 정보</h2>
+    <p>아래 정보는 사용자가 해당 기능을 직접 사용할 때만 전송되며, 모든 통신은 HTTPS로 암호화됩니다.</p>
     <table>
-      <tr><th>권한</th><th>사용 목적</th></tr>
-      <tr><td>캘린더</td><td>과제 마감일을 기기 캘린더에 자동 등록 및 삭제</td></tr>
-      <tr><td>Face ID / Touch ID</td><td>학점 정보 열람 시 본인 인증</td></tr>
-      <tr><td>사진 라이브러리</td><td>시간표 이미지를 사진첩에 저장</td></tr>
-      <tr><td>알림</td><td>수업 시작 전 알림 전송</td></tr>
-      <tr><td>앱 추적 투명성(ATT)</td><td>광고 개인화 (동의 시에만 적용)</td></tr>
+      <tr><th>기능</th><th>보내는 정보와 처리 방식</th></tr>
+      <tr><td>아이캠퍼스(LMS) 연동</td><td>과제·퀴즈 마감을 가져올 때 학교 계정 아이디·비밀번호를 DoubleCheck 서버로 보내고, 서버가 사용자를 대신해 학교에 로그인한 뒤 과제·퀴즈 정보만 앱으로 돌려줍니다. 서버는 비밀번호를 저장하지 않습니다. 로그인 실패가 반복될 때 잠시 시도를 막기 위해, 아이디(와 비밀번호)로 만든 되돌릴 수 없는 값(암호화 해시)과 시도 시각만 짧게 보관합니다.</td></tr>
+      <tr><td>정보광장 시간표 가져오기</td><td>앱 안의 웹 화면에서 사용자가 성균관대 정보광장에 직접 로그인하고, 시간표 내용은 기기 안에서 읽어 옵니다. 로그인 정보는 DoubleCheck 서버로 보내지 않습니다.</td></tr>
+      <tr><td>시간표 사진·텍스트 가져오기</td><td>사용자가 고른 이미지나 텍스트를 DoubleCheck 서버를 거쳐 OpenAI API로 보내 시간표를 읽습니다. 서버는 이 내용을 저장하지 않습니다.</td></tr>
+      <tr><td>친구 코드로 시간표 공유</td><td>공유를 켜면 사용자가 입력한 표시 이름과 해당 학기 시간표가 공유 서버(Supabase)에 저장되고, 코드를 받은 친구가 볼 수 있습니다. 공유 코드는 24시간 뒤 만료되며, 공유를 중지하면 서버의 시간표가 삭제됩니다.</td></tr>
+      <tr><td>공휴일·출결 앱 목록</td><td>공휴일 목록과 대학 출결 앱 목록을 내려받습니다. 이때 개인정보는 보내지 않습니다.</td></tr>
+      <tr><td>위젯 날씨</td><td>위치 권한을 허용하면 현재 위치로 Apple WeatherKit에서 날씨를 받아 위젯에 표시합니다. 위치는 DoubleCheck 서버로 보내지 않습니다.</td></tr>
     </table>
 
-    <h2>4. 제3자 서비스</h2>
-    <p><strong>Google AdMob</strong>: 광고 표시 목적으로 사용됩니다. <a href="https://policies.google.com/privacy" target="_blank">Google 개인정보처리방침</a> 적용.</p>
+    <h2>4. 수업 녹음과 구글 드라이브</h2>
+    <p><strong>녹음</strong>: 마이크는 사용자가 수업 녹음을 시작했을 때만 사용합니다(알림을 누르거나 앱에서 직접 시작). 녹음 중에는 화면을 꺼도 계속 녹음하며, 수업이 끝나고 5분 뒤(최대 3시간) 자동으로 멈춥니다. 녹음 파일은 기기의 '파일' 앱 › 나의 iPhone › DoubleCheck 폴더에 과목별로 저장되며, DoubleCheck 서버로는 보내지 않습니다. 앱에서 녹음을 지우거나 앱을 삭제하면 기기에서 지워집니다.</p>
+    <p><strong>구글 드라이브 연결(선택)</strong>: 사용자가 구글 드라이브를 연결하면 구글 로그인을 거쳐 <code>drive.file</code> 권한만 받습니다. 이 권한으로 앱은 자신이 만든 파일과 폴더에만 접근할 수 있고, 드라이브의 다른 파일은 보거나 바꿀 수 없습니다. 녹음이 끝나면 사용자 드라이브의 'DoubleCheck 녹음' 폴더에 과목별로 바로 올리며, 업로드는 기기에서 구글로 직접 이루어집니다. 구글 로그인 정보(토큰)는 기기 키체인에만, 연결한 구글 계정 이메일은 화면 표시용으로 기기에만 저장합니다. 연결을 해제하면 기기에서 지우고 구글 쪽 권한도 회수합니다. 구글 계정 설정(myaccount.google.com › 보안 › 서드 파티 앱)에서도 언제든 권한을 철회할 수 있습니다. 이미 드라이브에 올라간 파일은 사용자가 드라이브에서 직접 관리합니다.</p>
+    <p>DoubleCheck가 Google API에서 받은 정보를 사용하고 다른 앱으로 전송하는 방식은 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank">Google API 서비스 사용자 데이터 정책</a>(제한적 사용 요건 포함)을 따릅니다.</p>
+    <p>수업을 녹음하기 전에 학교와 교수님의 녹음 관련 규정을 확인해 주세요. 녹음 파일은 개인 학습 용도로만 사용해 주세요.</p>
 
-    <h2>5. 데이터 보관 및 삭제</h2>
-    <p>모든 데이터는 사용자 기기에 로컬로 저장됩니다. 앱을 삭제하면 모든 데이터가 영구적으로 삭제됩니다.</p>
+    <h2>5. 광고(Google AdMob)</h2>
+    <p>사용자가 앱 추적 투명성(ATT) 권한에 동의한 경우, Google AdMob이 광고 개인화를 위해 광고 식별자(IDFA)를 수집할 수 있습니다. 동의하지 않으면 비개인화 광고가 표시됩니다. 인앱 구매로 광고를 제거할 수 있습니다.</p>
 
-    <h2>6. 아동 개인정보 보호</h2>
+    <h2>6. 권한 사용 목적</h2>
+    <table>
+      <tr><th>권한</th><th>사용 목적</th></tr>
+      <tr><td>마이크</td><td>사용자가 시작한 수업 녹음</td></tr>
+      <tr><td>알림</td><td>수업 시작 전 알림, 수업 녹음 시작 알림</td></tr>
+      <tr><td>캘린더·미리알림</td><td>과제 마감일을 캘린더나 미리알림에 등록·삭제</td></tr>
+      <tr><td>사진</td><td>시간표 사진 불러오기, 시간표 이미지 저장</td></tr>
+      <tr><td>위치(앱 사용 중)</td><td>위젯에 현재 위치 날씨 표시</td></tr>
+      <tr><td>Face ID / Touch ID</td><td>학점 정보 열람 시 본인 인증</td></tr>
+      <tr><td>앱 추적 투명성(ATT)</td><td>광고 개인화(동의 시에만)</td></tr>
+    </table>
+
+    <h2>7. 제3자 서비스</h2>
+    <ul>
+      <li><strong>Google AdMob</strong>: 광고 표시 — <a href="https://policies.google.com/privacy" target="_blank">Google 개인정보처리방침</a></li>
+      <li><strong>Google Drive</strong>(선택): 수업 녹음 업로드 — <a href="https://policies.google.com/privacy" target="_blank">Google 개인정보처리방침</a></li>
+      <li><strong>OpenAI</strong>: 시간표 사진·텍스트 가져오기 — <a href="https://openai.com/policies/privacy-policy" target="_blank">OpenAI 개인정보처리방침</a></li>
+      <li><strong>Supabase</strong>: 친구 코드 시간표 공유 — <a href="https://supabase.com/privacy" target="_blank">Supabase 개인정보처리방침</a></li>
+      <li><strong>Cloudflare</strong>: DoubleCheck 서버 운영 — <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">Cloudflare 개인정보처리방침</a></li>
+      <li><strong>Apple</strong>: iCloud 동기화, WeatherKit 날씨, 인앱 구매</li>
+    </ul>
+
+    <h2>8. 데이터 보관 및 삭제</h2>
+    <p>기기에 저장된 데이터는 앱을 삭제하면 함께 삭제됩니다. iCloud에 동기화된 데이터는 iOS 설정 › Apple 계정 › iCloud에서 지울 수 있습니다. 친구 공유는 앱에서 공유를 중지하면 서버에서 삭제됩니다. 구글 드라이브에 올라간 녹음은 사용자의 드라이브에 남으며 사용자가 직접 지울 수 있습니다.</p>
+
+    <h2>9. 아동 개인정보 보호</h2>
     <p>본 앱은 13세 미만 아동을 대상으로 하지 않습니다.</p>
 
-    <h2>7. 문의</h2>
+    <h2>10. 문의</h2>
     <p>개인정보처리방침에 관한 문의: <a href="mailto:etudeofsun@gmail.com">etudeofsun@gmail.com</a></p>
   </div>
 
   <!-- English -->
   <div id="en">
-    <p class="updated">Last Updated: March 2, 2026</p>
+    <p class="updated">Last Updated: December 11, 2026</p>
 
     <h2>1. Overview</h2>
-    <p>DoubleCheck ("the App") is a university timetable and assignment management app. This Privacy Policy explains what information the App collects and how it is used.</p>
+    <p>DoubleCheck ("the App") is an app for managing university timetables, assignments, and grades. This Privacy Policy explains what the App stores, where it stores it, and what leaves your device when you use certain features. The App has no sign-up and no DoubleCheck account.</p>
 
-    <h2>2. Information We Collect</h2>
-    <h3>Information collected directly by the App</h3>
-    <p>The App does not collect or transmit personal information to any server. All data including timetables, assignments, and grades are stored locally on your device only.</p>
-    <h3>Information collected through Google AdMob</h3>
-    <p>If you consent to App Tracking Transparency (ATT), Google AdMob may collect your advertising identifier (IDFA) to personalize ads. If you decline, non-personalized ads will be shown.</p>
-    <p>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank">https://policies.google.com/privacy</a></p>
+    <h2>2. Information Stored on Your Device</h2>
+    <p>Timetables, assignments, grades, settings, and class recordings are stored on your device by default. Your university (i-Campus) login and your Google Drive sign-in are stored in the device Keychain (encrypted storage).</p>
+    <p><strong>iCloud sync</strong>: If you use iCloud on your device, timetables, assignments, grades, and similar data are stored in your own iCloud account (Apple CloudKit) and synced between your devices. The developer cannot see this data. Class recordings are not synced to iCloud.</p>
 
-    <h2>3. Permission Usage</h2>
+    <h2>3. Information Sent When You Use a Feature</h2>
+    <p>The following is sent only when you use the feature, always over HTTPS.</p>
     <table>
-      <tr><th>Permission</th><th>Purpose</th></tr>
-      <tr><td>Calendar</td><td>Automatically add and delete assignment due dates to your device calendar</td></tr>
-      <tr><td>Face ID / Touch ID</td><td>Authentication for viewing GPA information</td></tr>
-      <tr><td>Photo Library</td><td>Save timetable images to your photo library</td></tr>
-      <tr><td>Notifications</td><td>Send notifications before class starts</td></tr>
-      <tr><td>App Tracking Transparency</td><td>Ad personalization (only if consented)</td></tr>
+      <tr><th>Feature</th><th>What is sent and how it is handled</th></tr>
+      <tr><td>i-Campus (LMS) integration</td><td>To fetch assignment and quiz deadlines, your university ID and password are sent to the DoubleCheck server, which signs in to the university on your behalf and returns only assignment and quiz information. The server does not store your password. To briefly block repeated failed logins, it keeps only an irreversible value (a cryptographic hash) derived from your ID (and password) and the time of the attempt, for a short period.</td></tr>
+      <tr><td>Import from SKKU Kingo Info</td><td>You sign in to the university site yourself inside an in-app web view, and the timetable is read on your device. Your login is not sent to the DoubleCheck server.</td></tr>
+      <tr><td>Import timetable from photo or text</td><td>The image or text you choose is sent through the DoubleCheck server to the OpenAI API to read the timetable. The server does not store it.</td></tr>
+      <tr><td>Timetable sharing with friend codes</td><td>When you turn on sharing, the display name you enter and that semester's timetable are stored on the sharing server (Supabase) so friends with your code can see it. Codes expire after 24 hours, and stopping sharing deletes your timetable from the server.</td></tr>
+      <tr><td>Holiday and attendance-app lists</td><td>The App downloads a holiday list and a list of university attendance apps. No personal information is sent.</td></tr>
+      <tr><td>Widget weather</td><td>If you allow location access, your current location is used to get weather from Apple WeatherKit for the widget. Your location is not sent to the DoubleCheck server.</td></tr>
     </table>
 
-    <h2>4. Third-Party Services</h2>
-    <p><strong>Google AdMob</strong>: Used for displaying advertisements. Subject to <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.</p>
+    <h2>4. Class Recording and Google Drive</h2>
+    <p><strong>Recording</strong>: The microphone is used only when you start a class recording (by tapping the notification or starting it in the App). Recording continues while the screen is off and stops automatically 5 minutes after class ends (3 hours at most). Recordings are saved by course in the Files app (On My iPhone › DoubleCheck) and are never sent to the DoubleCheck server. Deleting a recording in the App, or deleting the App, removes it from your device.</p>
+    <p><strong>Google Drive (optional)</strong>: If you connect Google Drive, you sign in with Google and the App requests only the <code>drive.file</code> scope. With it, the App can access only the files and folders it created; it cannot see or change any other files in your Drive. When a recording finishes, it is uploaded directly from your device to a "DoubleCheck 녹음" folder in your Drive, organized by course. Your Google sign-in (tokens) is stored only in the device Keychain, and the connected account's email is kept on the device only for display. Disconnecting deletes them from the device and also revokes the App's access on Google's side. You can also revoke access at any time in your Google Account (myaccount.google.com › Security › Third-party apps). Files already uploaded stay in your Drive under your control.</p>
+    <p>DoubleCheck's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    <p>Please check your school's and instructor's rules on recording before recording a class, and use recordings for personal study only.</p>
 
-    <h2>5. Data Retention and Deletion</h2>
-    <p>All data is stored locally on your device. Deleting the App permanently removes all associated data.</p>
+    <h2>5. Advertising (Google AdMob)</h2>
+    <p>If you consent to App Tracking Transparency (ATT), Google AdMob may collect your advertising identifier (IDFA) to personalize ads. If you decline, non-personalized ads are shown. Ads can be removed with an in-app purchase.</p>
 
-    <h2>6. Children's Privacy</h2>
+    <h2>6. Permission Usage</h2>
+    <table>
+      <tr><th>Permission</th><th>Purpose</th></tr>
+      <tr><td>Microphone</td><td>Class recordings that you start</td></tr>
+      <tr><td>Notifications</td><td>Class reminders and class-recording start alerts</td></tr>
+      <tr><td>Calendar / Reminders</td><td>Add and remove assignment due dates in Calendar or Reminders</td></tr>
+      <tr><td>Photos</td><td>Import a timetable photo and save timetable images</td></tr>
+      <tr><td>Location (while using)</td><td>Show weather for your current location in the widget</td></tr>
+      <tr><td>Face ID / Touch ID</td><td>Authentication for viewing GPA information</td></tr>
+      <tr><td>App Tracking Transparency</td><td>Ad personalization (only if you consent)</td></tr>
+    </table>
+
+    <h2>7. Third-Party Services</h2>
+    <ul>
+      <li><strong>Google AdMob</strong>: advertising — <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
+      <li><strong>Google Drive</strong> (optional): uploading class recordings — <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
+      <li><strong>OpenAI</strong>: importing timetables from photos or text — <a href="https://openai.com/policies/privacy-policy" target="_blank">OpenAI Privacy Policy</a></li>
+      <li><strong>Supabase</strong>: timetable sharing with friend codes — <a href="https://supabase.com/privacy" target="_blank">Supabase Privacy Policy</a></li>
+      <li><strong>Cloudflare</strong>: hosting the DoubleCheck server — <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">Cloudflare Privacy Policy</a></li>
+      <li><strong>Apple</strong>: iCloud sync, WeatherKit weather, in-app purchases</li>
+    </ul>
+
+    <h2>8. Data Retention and Deletion</h2>
+    <p>Data on your device is deleted when you delete the App. Data synced to iCloud can be deleted in iOS Settings › Apple Account › iCloud. Stopping sharing in the App deletes your shared timetable from the server. Recordings uploaded to Google Drive stay in your Drive, where you can delete them.</p>
+
+    <h2>9. Children's Privacy</h2>
     <p>This App is not directed at children under the age of 13.</p>
 
-    <h2>7. Contact</h2>
+    <h2>10. Contact</h2>
     <p>For questions: <a href="mailto:etudeofsun@gmail.com">etudeofsun@gmail.com</a></p>
   </div>
 
